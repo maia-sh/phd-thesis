@@ -1,0 +1,202 @@
+# Results
+
+```{r}
+#| label: setup-results
+#| include: false
+source(here::here("R", "setup", "helper-functions.R"))
+source(here::here("R", "setup", "packages.R"))
+source(here::here("R", "setup", "variables.R"))
+source(here::here("R", "setup", "aesthetics.R"))
+
+gtsummary::theme_gtsummary_compact()
+flextable::set_flextable_defaults(
+  font.size = 10,
+  font.family = "Arial"
+)
+
+targets::tar_config_set(
+  store = here::here("_targets"),
+  script = here::here("_targets.R")
+)
+
+targets::tar_load_everything()
+
+# Format dates
+
+knitr::opts_chunk$set(echo = TRUE)
+
+knit_print.Date = function(x, ...) {
+  format(x, "%d %B %Y")
+}
+
+registerS3method(
+  "knit_print", "Date", knit_print.Date,
+  envir = asNamespace("knitr")
+)
+```
+
+Here I present the main findings on results reporting and links between publications and registrations for trials led by German UMCs and trials on COVID-19. The narrative text presents separate sections on IntoValue and DIRECCT for ease of comprehension, while the tables and figures place these alongside for ease of comparison.
+
+## IntoValue
+
+The IntoValue dataset includes trials led by a German UMC and registered in ClinicalTrials.gov or DRKS, of which `r scales::comma(report_n(iv_screening_counts, "iv1"))` completed between 2009 and 2013 [@wieschowski2019jocea], and `r scales::comma(report_n(iv_screening_counts, "iv2"))` completed between 2014 and 2017 [@riedel2022joce], per the completion date on the trial registry at the time of original data collection (see @tbl-methods for data access dates for each registry and each subset). The results presented in this dissertation reflect the entire IntoValue dataset using updated registry data accessed on `r IV_REGISTRY_QUERY` and used in @salholzhillel2022cta; for parallel findings on results reporting limited to trials completed between 2014 and 2017, see @riedel2022joce. Some trials change their planned completion date (e.g., due to delays in recruiting enough participants) and update their registrations accordingly; as such, `r report_n(iv_screening_counts, "is_not_iv1_dupe", FALSE)` trials appeared in both subsets [@wieschowski2019jocea; @riedel2022joce]. After removing duplicate trials and applying the screening criteria (completion date between 2009 and 2017, intervention, complete per study status, led by a German UMC), the IntoValue dataset includes `r scales::comma(nrow(iv_trials))` trials. Details on trial screening are available in @fig-flowchart-intovalue. @tbl-characteristics provides an overview of the general trial characteristics. @tbl-practices-intovalue details additional breakdown by completion year, registry, and UMC, alongside reporting and linking rates by these subgroups.
+
+### Results reporting
+
+> *This section reflects findings originally published in @riedel2022joce. As the analyses were re-run for all trials completed between 2009 and 2017 and used updated registry data from `r IV_REGISTRY_QUERY`, results differ slightly.*
+
+Within 24 months of the trial completion date available on the registry on `r IV_REGISTRY_QUERY`, `r gtsummary::inline_text(tbl_iv_practices, main, column = stat_1_1)` of trials reported summary results in the registry, published findings in a journal publication, or both. This includes `r report_prop(iv_trials, fltr = has_summary_results_2y & !has_publication_2y)` with only summary results and `r report_prop(iv_trials, fltr = !has_summary_results_2y & has_publication_2y)` with only a journal article. Only `r report_prop(iv_trials, fltr = has_summary_results_2y & has_publication_2y)` of all trials reported as both summary results and a journal article. Reporting rates improved for later trial completion years, from `r gtsummary::inline_text(tbl_iv_practices$tbls[[1]]$tbls[[3]], report_completion_year, level = "2009", column = stat_1)` in 2009 to `r gtsummary::inline_text(tbl_iv_practices$tbls[[1]]$tbls[[3]], report_completion_year, level = "2017", column = stat_1)` in 2017. Trials registered in DRKS published their results as articles at a higher rate than trials registered in ClinicalTrials.gov, `r gtsummary::inline_text(tbl_iv_practices$tbls[[1]]$tbls[[2]], report_registry, level = "DRKS", column = stat_2)` vs. `r gtsummary::inline_text(tbl_iv_practices$tbls[[1]]$tbls[[2]], report_registry, level = "ClinicalTrials.gov", column = stat_2)`. Only `r gtsummary::inline_text(tbl_iv_practices$tbls[[1]]$tbls[[2]], report_registry, level = "ClinicalTrials.gov", column = stat_3)` of trials registered in ClinicalTrials.gov posted summary results on the registry, which has a structured summary results platform; in contrast, `r gtsummary::inline_text(tbl_iv_practices$tbls[[1]]$tbls[[2]], report_registry, level = "DRKS", column = stat_3)` of trials registered in DRKS uploaded a file indicated as summary results (e.g., Ergebnisbericht), since DRKS did not include structured summary results on the registry. The reporting rates at individual UMCs ranged from `r report_extreme(tbl_iv_practices$tbls[[1]]$tbls[[4]], stat_1, "min")` to `r report_extreme(tbl_iv_practices$tbls[[1]]$tbls[[4]], stat_1, "max")`. @tbl-practices details reporting rates overall and by dissemination route. @tbl-practices-intovalue shows reporting rates broken down by registry, completion year, and UMC.
+
+@fig-km-intovalue shows a cumulative incidence plot for time-to-publication and 95% confidence intervals. Trials with results published prior to or on the completion date shown on the registry (`r report_prop(filter(iv_trials, has_results), fltr = date_publication_earliest <= completion_date, pattern = "{n} of {N} trials with results, {p}%")`) were considered reported at time 0. Minimum follow-up time from completion for unreported trials was `r n_unreported_followup(iv_trials, followup_min)` days (i.e., over `r n_unreported_followup(iv_trials, followup_min, "year")` years) and the longest trial follow-up was `r n_unreported_followup(iv_trials, followup_max) |> scales::comma()` days (i.e., over `r n_unreported_followup(iv_trials, followup_max, "year")` years). The median time to any reporting was `r broom::glance(iv_surv_fit)$median` days, over `r plyr::round_any(broom::glance(iv_surv_fit)$median/365, accuracy = 0.1, f = floor)` years. Using a stricter definition of timely reporting as within 12 months of trial completion, `r gtsummary::inline_text(tbl_iv_practices$tbls[[1]]$tbls[[5]], report_1y, column = stat_1)` of trials reported results either as summary results in the registry or as a journal publication. Five years after trial completion, the cumulative incidence of any reporting passed `r scales::percent(1-summary(iv_surv_fit, times = 5*365)$surv)`, accounting for censorship (n = `r summary(iv_surv_fit, times = 5*365)$n.censor` trials). Disregarding follow-up time, results were found for `r gtsummary::inline_text(tbl_iv_practices$tbls[[1]]$tbls[[7]], report_ever, column = stat_1)` of all trials in the dataset, including `r gtsummary::inline_text(tbl_iv_practices$tbls[[1]]$tbls[[7]], report_ever, column = stat_2, pattern = "{n}")` trials with journal articles and `r gtsummary::inline_text(tbl_iv_practices$tbls[[1]]$tbls[[7]], report_ever, column = stat_3, pattern = "{n}")` trials with summary results in the registry. An additional `r nrow(dplyr::filter(iv_trials, !has_results, publication_type == "dissertation"))` trials published results in dissertations. A total of `r iv_trials |> filter(!has_results) |>  summarise(sum(enrollment, na.rm = TRUE)) |> pull() |> scales::comma()` participants were enrolled, or planned to be enrolled, in the `r iv_trials |> filter(!has_results) |> nrow()` trials unreported by the start of publication searches.
+
+These findings on results reporting can be further explored in an interactive web application (<https://s-quest.bihealth.org/intovalue/>) that accompanies @riedel2022joce, as well as in an exploratory logistic regression analysis into potential factors that may influence timely publication (<https://osf.io/7ev8d>).
+
+### Links between registrations and publications
+
+> *This section reflects findings originally published in @salholzhillel2022cta.*
+
+Of the `r scales::comma(report_n(iv_screening_counts, "has_publication", TRUE))` trials with results published in a journal article, `r scales::comma(nrow(iv_trials_link))` had publications that were indexed in PubMed and available as full text (see @fig-flowchart-intovalue for details on these exclusions). This included `r scales::comma(dplyr::n_distinct(iv_trials_link$pmid))` unique articles, as some publications reported results from more than one trial.
+
+Overall, `r report_prop(iv_trials_link, fltr = !has_iv_trn_abstract & !has_iv_trn_secondary_id & !has_iv_trn_ft & !has_reg_pub_link, pattern = "{p}% ({n})")` of trials had no links between the registration and publication. Though `r report_prop(iv_trials_link, fltr = has_iv_trn_abstract | has_iv_trn_secondary_id | has_iv_trn_ft | has_reg_pub_link, pattern = "{p}% ({n})")` of trials had some link, only `r report_prop(iv_trials_link, fltr = has_iv_trn_abstract & has_iv_trn_secondary_id & has_iv_trn_ft & has_reg_pub_link, pattern = "{p}% ({n})")` had the registration and publication fully linked, meaning the registration included a link to the publication, and the TRN appeared in the publication full text, abstract, and PubMed metadata. `r if(gtsummary::inline_text(tbl_iv_practices$tbls[[2]]$tbls[[1]], link, column = stat_2, pattern = "{p}") == "50") {paste("Half", gtsummary::inline_text(tbl_iv_practices$tbls[[2]]$tbls[[1]], link, column = stat_2, pattern = "({n})"))} else stop("Issue with IntoValue linked publications in registrations")` of the publications could be found via their registration. Only `r report_prop(iv_trials_link, fltr = has_iv_trn_abstract & has_iv_trn_ft, pattern = "{p}% ({n})")` of trials were compliant with the current ICMJE guideline to report TRN in both publication full text and abstract. @tbl-practices shows the percentage of trials with each type of link. @fig-links-intovalue shows the percentage of trials with each combination of links between registration and publication.
+
+Linking practices improved only slightly over time: `r gtsummary::inline_text(tbl_iv_practices$tbls[[2]]$tbls[[3]], link_completion_year, level = "2009", column = stat_1)` of trials completed in 2009 had at least one link between the registration and publication, compared with `r gtsummary::inline_text(tbl_iv_practices$tbls[[2]]$tbls[[3]], link_completion_year, level = "2017", column = stat_1)` in 2017. An exploratory logistic regression of potential factors associated with publication--registration links showed that completion year did not have a meaningful relationship with linking, although later completion years did increase the adjusted odds of reporting the TRN in the full text (adjusted odds ratio 1.07 (1.03, 1.12)) and abstract (adjusted odds ratio 1.13 (1.07, 1.19)). @salholzhillel2022cta provides additional details on this logistic regression analysis and visualizes linking by year.
+
+A link between registration and publication was more common for trials registered in ClinicalTrials.gov \[`r gtsummary::inline_text(tbl_iv_practices$tbls[[2]]$tbls[[2]], link_registry, level = "ClinicalTrials.gov", column = stat_1)`\] than for those registered in DRKS \[`r gtsummary::inline_text(tbl_iv_practices$tbls[[2]]$tbls[[2]], link_registry, level = "DRKS", column = stat_1)`\]. Per the exploratory logistic regression, while trials registered in DRKS were significantly more likely to include the trial's TRN in the abstract (adjusted odds ratio 4.56 (3.13, 6.75)), they were significantly less likely to include the trial's TRN in PubMed metadata (adjusted odds ratio 0.22 (0.14, 0.33)) and less likely to link the publication in the registration (adjusted odds ratio 0.20 (0.15, 0.25)).
+
+At individual UMCs, the prevalence of published trials with at least one link between registration and publication ranged from `r report_extreme(tbl_iv_practices$tbls[[2]]$tbls[[4]], stat_1, "min")` to `r report_extreme(tbl_iv_practices$tbls[[2]]$tbls[[4]], stat_1, "max")`. @tbl-practices-intovalue shows linking practices broken down by registry, completion year, and UMC.
+
+## DIRECCT
+
+```{r}
+#| label: direcct-results
+#| include: false
+
+n_direcct_dupe_registrations <-
+  direcct_registrations |>
+  semi_join(direcct_trials, by = "id") |> 
+  janitor::get_dupes(id) |> 
+  distinct(id) |> 
+  nrow()
+```
+
+The DIRECCT dataset includes trials on the treatment and prevention of COVID-19, registered in any ICTRP registry as of 1 January 2020, and completed by 30 June 2021 (i.e., first 18 months of the pandemic) per registry data collected in July 2021 [@salholzhillel2023bm]. The ICTRP COVID-19 database included `r scales::comma(report_n(direcct_screening_counts, "ictrp"))` registrations as of 30 June 2021. Following all automated and manual screening, the DIRECCT dataset included `r scales::comma(nrow(direcct_trials))` trials. This includes `r n_direcct_dupe_registrations` trials (`r format(n_direcct_dupe_registrations/nrow(direcct_trials) * 100, digits = 2)`%) with two or more registrations in a single or multiple registries. Trials were registered across ICTRP registries and were most commonly on `r report_registry_max(direcct_registrations, direcct_trials, rank = 1)`, followed by the `r report_registry_max(direcct_registrations, direcct_trials, rank = 2)`. Trials were conducted across `r tbl_direcct_practices$tbls[[1]]$tbls[[3]]$table_body |> filter(row_type == "level") |> nrow()` countries per the ICTRP, with the most trials in the `r report_extreme(tbl_direcct_practices$tbls[[1]]$tbls[[3]], stat_1, "max", rank = 2, statistic = N, pattern = "{label}")`. Result searches were conducted in duplicate for 68% of trials (n = 1,100). @fig-flowchart-direcct provides further details on trial screening. @tbl-characteristics provides an overview of general trial characteristics. @tbl-practices-direcct details additional breakdown by registry and country, alongside reporting and linking rates by these subgroups.
+
+### Results reporting
+
+```{r}
+#| label: direcct-results-reporting
+#| include: false
+
+# Create a dataframe of unique results using id (doi > pmid > url)
+# Note: 1 result included for 2 trials
+# tri03525/tri03533: 10.1016/s0140-6736(20)31866-3/32896291
+direcct_results_unique <-
+  direcct_results |>
+  reframe(
+    pub_id = case_when(
+      !is.na(doi) ~ doi,
+      !is.na(pmid) ~ as.character(pmid),
+      !is.na(url) ~ url
+    ),
+    pub_id_type = case_when(
+      !is.na(doi) ~ "doi",
+      !is.na(pmid) ~ "pmid",
+      !is.na(url) ~ "url"
+    )
+  ) |>
+  assertr::assert(assertr::not_na, pub_id_type) |>
+  distinct()
+
+direcct_trials_germany <-
+  direcct_trials |>
+  left_join(select(direcct_characteristics, id, countries), by = "id") |>
+  filter(stringr::str_detect(countries, "Germany")) 
+
+direcct_results_with_interim <-
+  direcct_results_all |> 
+  
+  # Limit to included trials
+  semi_join(direcct_trials, by = "id") |> 
+  
+  # Limit by cutoff
+  filter(date_publication <= DIRECCT_RESULTS_CUTOFF) |> 
+  
+  # Limit to results
+  filter(stringr::str_detect(pub_type, "results"))
+```
+
+> *This section reflects findings originally published in @salholzhillel2023bm.*
+
+By `r DIRECCT_RESULTS_CUTOFF`, `r gtsummary::inline_text(tbl_direcct_practices, main, column = stat_1_1)` of trials reported a total of `r nrow(direcct_results_unique)` results as summary results in the registry, as a journal publication, or as a preprint. Journal articles were the most common dissemination route (`r gtsummary::inline_text(tbl_direcct_practices$tbls[[1]]$tbls[[1]], report, column = stat_2, pattern = "n = {n} trials, {p}%")`), followed by preprints (`r gtsummary::inline_text(tbl_direcct_practices$tbls[[1]]$tbls[[1]], report, column = stat_3, pattern = "n = {n} trials, {p}%")`). Of these, 86 trials (21.4% of trials with results) disseminated the same result as both a preprint and journal article, and it took a median of 198 days for a preprint to be published as an article, accounting for censoring at the start of result searches. A total of `r gtsummary::inline_text(tbl_direcct_practices$tbls[[1]]$tbls[[1]], report, column = stat_4, pattern = "{p}% (n = {n})")` of trials posted summary results to any known cross-registration; @salholzhillel2023bm shows similarly low rates of registry reporting even when limiting to the registries with the most mature infrastructure for reporting summary results (i.e., EU Clinical Trial Register, ClinicalTrials.gov, ISRCTN). @tbl-practices details reporting rates overall and by dissemination route.
+
+Reporting was similar across registries, though trials on the ISRCTN were most likely to report results across all dissemination routes (62%, n = 18 of 29 registrations in the ISRCTN). Reporting varied widely across countries, ranging from none to all trials reported, with the latter only for countries with just one or two trials. Of the `r n_distinct(direcct_trials_germany$id)` completed trials with a location in Germany, half (n = `r gtsummary::inline_text(tbl_direcct_practices$tbls[[1]]$tbls[[3]], report_country, level = "Germany", column = stat_1) |> stringr::str_extract("(?<=\\().+(?=/)")`) reported results and just over half `r direcct_trials_germany |> distinct(id, .keep_all = TRUE) |> report_prop(fltr = countries !=  "Germany", pattern = "(n = {n}, {p}%)")` were conducted in multiple countries. The `r n_distinct(direcct_trials_germany$id)` German trials had a total of `r semi_join(direcct_registrations, direcct_trials_germany, by = "id") |> nrow()` registrations, including cross-registrations of the same trial, and were predominantly registered in `r report_registry_max(direcct_registrations, direcct_trials_germany, pattern = "{registry} (n = {n} registrations)")` and `r report_registry_max(direcct_registrations, direcct_trials_germany, rank = 2, pattern = "{registry} (n = {n} registrations)")`, followed by just `r report_registry_max(direcct_registrations, direcct_trials_germany, rank = 3, pattern = "{n} registrations in the {registry}")`, and the remainder across other registries. Reporting rates by registry and country are detailed in @tbl-practices-direcct.
+
+@fig-km-direcct shows a cumulative incidence plot for time-to-publication and 95% confidence intervals. Trials with results published prior to or on the completion date shown on the registry (`r report_prop(filter(direcct_trials, has_results), fltr = date_publication_earliest <= date_completion, pattern = "{n} of {N} trials with results, {p}%")`) were considered reported at time 0. Minimum follow-up time from completion for unreported trials was `r n_unreported_followup(direcct_trials, followup_min)` days (i.e., 6 weeks from our trial completion cutoff) and the longest trial follow-up was `r n_unreported_followup(direcct_trials, followup_max)` days. As the cumulative incidence curve did not cross 50%, the median time to reporting was undefined. Accounting for censorship, the cumulative incidence of any reporting reached `r scales::percent(1-summary(direcct_surv_fit, times = 90)$surv, accuracy = 0.1)` at 3 months after trial completion, `r scales::percent(1-summary(direcct_surv_fit, times = 180)$surv, accuracy = 0.1)` at 6 months, and `r scales::percent(1-summary(direcct_surv_fit, times = 365)$surv, accuracy = 0.1)` at 12 months. @salholzhillel2023bm includes additional cumulative incidence curves by publication type, for preprint-to-article, as well as for several subgroup analyses (6-month phase of the pandemic, common interventions, and trial design standards).
+
+An additional `r n_distinct(direcct_results_with_interim$id) - filter(direcct_trials, has_results) |> nrow()` trials reported only interim results by our cutoff, increasing the reporting rate to `r scales::percent(n_distinct(direcct_results_with_interim$id)/nrow(direcct_trials))`. However, `r direcct_trials |> filter(!has_results) |> left_join(direcct_characteristics, by = "id") |>  summarise(sum(enrollment, na.rm = TRUE)) |> pull() |> scales::comma()` participants were enrolled, or planned to be enrolled, in the `r direcct_trials |> filter(!has_results) |> nrow() |> scales::comma()` trials not reported in full by the start of publication searches.
+
+### Links between registrations and publications
+
+> *This section reports findings original to this dissertation.*
+
+Of the `r report_prop(direcct_trials, fltr = has_publication, "{n}")` trials with full results published in a journal article, `r direcct_links_to_screen |> filter(is_direcct_included_result, has_ft) |> distinct(id) |> nrow()` had publications that were indexed in PubMed and available as full text (see @fig-flowchart-direcct for details on these exclusions). Of these, `r direcct_links |> filter(registry == "ClinicalTrials.gov") |> nrow()` trials had at least one registration in ClinicalTrial.gov, and `r direcct_links |> filter(registry == "DRKS") |> nrow()` was registered in DRKS; `r direcct_links_to_screen |> filter(is_direcct_included_result, has_ft, is_earliest_pub, is_iv_registry) |> count(id, name = "n_registrations") |> filter(n_registrations > 1) |> nrow()` trials had more than one registration in these registries, and the best linked registration was used for this analysis. For the `r direcct_links_to_screen |> filter(is_direcct_included_result, has_ft) |> count(id, name = "n_publications") |> filter(n_publications > 1) |> nrow()` trials with more than one associated results publication, the earliest publication was used for this analysis.
+
+Of the `r nrow(direcct_links)` trial registration-publication pairs, `r gtsummary::inline_text(tbl_direcct_practices$tbls[[2]]$tbls[[1]], link, column = stat_1, pattern = "{p}% ({n})")` had at least one link between the registration and publication. Only `r report_prop(direcct_links, fltr = n_links == 4, pattern = "{p}% ({n})")` had all links, i.e., there was a link to the publication in the registry, as well as the TRN in the publication full text, abstract, and PubMed metadata. Publications were linked in `r gtsummary::inline_text(tbl_direcct_practices$tbls[[2]]$tbls[[1]], link, column = stat_2, pattern = "{p}% ({n})")` of the registrations. `r if(report_prop(direcct_links, fltr = has_trn_abstract & has_trn_ft, pattern = "{p}") |> as.numeric() < 50) {paste("Less than half", report_prop(direcct_links, fltr = has_trn_abstract & has_trn_ft, pattern = "({p}%, n = {n})"))} else stop("Issue with DIRECCT linked publications in registrations")` of the trials were compliant with current ICMJE guidelines to include the TRN in both publication full text and abstract. @tbl-practices shows the rate of each linking practice. @fig-links-direcct shows the percentage of trials with each combination of links between registration and publication.
+
+::: {#fig-flowchart fig-align="left"}
+![IntoValue](images/iv-flow.png){#fig-flowchart-intovalue width="4in"}
+
+![DIRECCT](images/direcct-flow.png){#fig-flowchart-direcct width="4in"}
+
+Trial screening flowchart for (a) IntoValue and (b) DIRECCT. Dark gray, dashed boxes indicate trials included in the results reporting analyses. Light gray, dotted boxes indicate trials included in the registration-publication links analyses. Own representation original to this dissertation based on data from (a) @riedel2022joce and @salholzhillel2022cta, and (b) @salholzhillel2023bm. DRKS: Deutsches Register Klinischer Studien/German Clinical Trials Register; ICTRP: International Clinical Trials Registry Platform.
+:::
+
+::: {#fig-km fig-align="left"}
+![IntoValue](images/iv-km.png){#fig-km-intovalue width="5.65in"}
+
+![DIRECCT](images/direcct-km.png){#fig-km-direcct width="5.65in"}
+
+Cumulative incidence plots showing time to any results in (a) IntoValue and (b) DIRECCT. The curves start above 0%, as some trials have results published prior to the completion date available on the registry. Own representation original to this dissertation based on data from (a) @riedel2022joce and (b) @salholzhillel2023bm.
+:::
+
+::: {#fig-links fig-align="left"}
+![IntoValue](images/iv-links.png){#fig-links-intovalue width="4.75in"}
+
+![DIRECCT](images/direcct-links.png){#fig-links-direcct width="4.75in"}
+
+Links between registration and publication in (a) IntoValue and (b) DIRECCT. Subfigure (a) was redrawn from original data; the original version was published as Figure 1 in @salholzhillel2022cta and shared under the [CC BY-NC 4.0 license](https://creativecommons.org/licenses/by-nc/4.0/). Subfigure (b) is my own representation original to this dissertation. TRN: trial registration number.
+:::
+
+```{r}
+#| label: tbl-characteristics
+#| include: true
+#| echo: false
+#| tbl-cap: "Characteristics of trials included in IntoValue and DIRECCT"
+#| tbl-column: body-outset
+
+tbl_characteristics |> 
+  gtsummary::as_flex_table() |> 
+  flextable::set_table_properties(width = 1, layout = "autofit") |> 
+  flextable::fontsize(size = 10, part = "all")
+```
+
+::: {custom-style="Table Footnote"}
+Own representation original to this dissertation. This table represents a modification of, and reflects data originally published in @riedel2022joce \[Table 1\]; @salholzhillel2022cta [Table 1]; @salholzhillel2023bm [Table 2].
+:::
+
+{{< pagebreak >}}
+
+```{r}
+#| label: tbl-practices
+#| include: true
+#| echo: false
+#| tbl-cap: "Trial reporting and linking in IntoValue (2 years) and DIRECCT (by 15 August 2021)"
+tbl_practices |> 
+  gtsummary::as_flex_table() |> 
+  flextable::set_table_properties(width = 1, layout = "autofit") |> 
+  flextable::fontsize(size = 10, part = "all")
+```
+
+::: {custom-style="Table Footnote"}
+Own representation original to this dissertation. This table reflects data originally published in @riedel2022joce; @salholzhillel2022cta [Table 2]; @salholzhillel2023bm. TRN: trial registration number.
+:::

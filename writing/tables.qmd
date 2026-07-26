@@ -1,0 +1,11 @@
+# List of Tables {#tables .unnumbered}
+
+-   @tbl-methods: Overview of datasets and methods
+
+-   @tbl-characteristics: Characteristics of trials included in IntoValue and DIRECCT
+
+-   @tbl-practices: Trial reporting and linking in IntoValue and DIRECCT
+
+-   @tbl-practices-intovalue: Trial reporting and linking in IntoValue by subgroups
+
+-   @tbl-practices-direcct: Trial reporting and linking in DIRECCT by subgroups

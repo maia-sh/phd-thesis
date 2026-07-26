@@ -1,0 +1,49 @@
+# Appendix {.unnumbered}
+
+```{r}
+#| label: setup-appendix
+#| include: false
+
+gtsummary::theme_gtsummary_compact()
+flextable::set_flextable_defaults(
+  font.size = 10,
+  font.family = "Arial"
+)
+
+targets::tar_load(tbl_iv_practices)
+targets::tar_load(tbl_direcct_practices)
+```
+
+```{r}
+#| label: tbl-practices-intovalue
+#| include: true
+#| echo: false
+#| tbl-cap: "Trial reporting and linking in IntoValue by subgroups"
+#| tbl-column: page-inset
+
+tbl_iv_practices |> 
+  gtsummary::as_flex_table() |> 
+  flextable::set_table_properties(width = 1, layout = "autofit")
+```
+
+::: {custom-style="Table Footnote"}
+Own representation original to this dissertation. This table reflects data originally published in @riedel2022joce and @salholzhillel2022cta. DRKS: Deutsches Register Klinischer Studien/German Clinical Trials Register; LMU München: Ludwig-Maximilians-Universität München; TRN: trial registration number; TU München: Technische Universität München; UMC: university medical center.
+:::
+
+{{< pagebreak >}}
+
+```{r}
+#| label: tbl-practices-direcct
+#| include: true
+#| echo: false
+#| tbl-cap: "Trial reporting and linking in DIRECCT by subgroups"
+#| tbl-column: page-inset
+
+tbl_direcct_practices |> 
+  gtsummary::as_flex_table() |> 
+  flextable::set_table_properties(width = 1, layout = "autofit")
+```
+
+::: {custom-style="Table Footnote"}
+Own representation original to this dissertation. This table reflects data originally published in @salholzhillel2023bm. ANZCTR: Australian New Zealand Clinical Trials Registry; ChiCTR: Chinese Clinical Trial Registry; CRiS: Clinical Research Information Service (South Korea); CTRI: Clinical Trials Registry—India; DRKS: Deutsches Register Klinischer Studien/German Clinical Trials Register; EudraCT: European Union Drug Regulation Authorities Clinical Trials Database; IRCT: Iranian Registry of Clinical Trials; JapicCTI, Japan Pharmaceutical Information Center; jRCT: Japan Registry of Clinical Trials; LBCTR: Lebanese Clinical Trials Registry; NTR: The Netherlands National Trial Register; PACTR: Pan African Clinical Trial Registry; ReBec: Brazilian Clinical Trials Registry; REPEC: Peruvian Clinical Trial Registry; RPCEC: Cuban Public Registry of Clinical Trials; SLCTR: Sri Lanka Clinical Trials Registry; TCTR: Thai Clinical Trials Registry; TRN: trial registration number; UMIN-CTR: University Hospital Medical Information Network Clinical Trial Registry.
+:::

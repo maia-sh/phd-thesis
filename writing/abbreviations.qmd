@@ -1,0 +1,89 @@
+# List of Abbreviations {#abbreviations .unnumbered}
+
+-   AACT: Aggregate Content of ClinicalTrials.gov
+
+-   ANZCTR: Australian New Zealand Clinical Trials Registry
+
+-   API: application programming interface
+
+-   BMBF: Federal Ministry of Education and Research (Bundesministerium für Bildung und Forschung)
+
+-   ChiCTR: Chinese Clinical Trial Registry
+
+-   CONSORT: Consolidated Standards of Reporting Trials
+
+-   CORD-19: COVID-19 Open Research Dataset
+
+-   CRiS: Clinical Research Information Service (South Korea)
+
+-   CTIMP: Clinical Trial of an Investigational Medicinal Product
+
+-   CTIS: Clinical Trials Information System
+
+-   CTRI: Clinical Trials Registry—India
+
+-   DFG: German Research Foundation (Deutsche Forschungsgemeinschaft)
+
+-   DIRECCT: DIssemination of REgistered COVID-19 Clinical Trials
+
+-   DOI: digital object identifier
+
+-   DRKS: German Clinical Trials Register (Deutsches Register Klinischer Studien)
+
+-   EUCTR: European Union Clinical Trials Register
+
+-   EudraCT: European Union Drug Regulating Authorities Clinical Trials Database
+
+-   FDA: Food and Drug Administration
+
+-   FDAAA: Food and Drug Administration Amendments Act of 2007
+
+-   ICMJE: International Committee of Medical Journal Editors
+
+-   ICTRP: International Clinical Trials Registry Platform
+
+-   IRCT: Iranian Registry of Clinical Trials
+
+-   ISRCTN: *not an abbreviation*
+
+-   JapicCTI: Japan Pharmaceutical Information Center
+
+-   jRCT: Japan Registry of Clinical Trials
+
+-   LBCTR: Lebanese Clinical Trials Registry
+
+-   NLM: National Library of Medicine
+
+-   NTR: The Netherlands National Trial Register
+
+-   ORCID: Open Researcher and Contributor IDentifier
+
+-   PACTR: Pan African Clinical Trial Registry
+
+-   RCT: randomized controlled trial
+
+-   ReBec: Brazilian Clinical Trials Registry
+
+-   REPEC: Peruvian Clinical Trial Registry
+
+-   ROR: Research Organization Registry
+
+-   RPCEC: Cuban Public Registry of Clinical Trials
+
+-   RRID: Research Resource Identifiers
+
+-   SLCTR: Sri Lanka Clinical Trials Registry
+
+-   TCTR: Thai Clinical Trials Registry
+
+-   TRDS: Trial Registration Data Set
+
+-   TRN: trial registration number
+
+-   UMC: university medical center
+
+-   UMIN-CTR: University Hospital Medical Information Network Clinical Trial Registry
+
+-   WHO: World Health Organization
+
+-   WMA: World Medical Association

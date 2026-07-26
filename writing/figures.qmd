@@ -1,0 +1,11 @@
+# List of Figures {#figures .unnumbered}
+
+-   @fig-transparency-example: Example trial and transparency practices
+
+-   @fig-flowchart: Flowcharts of trial screening in IntoValue and DIRECCT
+
+-   @fig-km: Cumulative incidence plots for results reporting in IntoValue and DIRECCT
+
+-   @fig-links: Upset plots of links between registrations and publications in IntoValue and DIRECCT
+
+-   @fig-dashboard-report-card: Screenshots of trial transparency dashboard and example report card

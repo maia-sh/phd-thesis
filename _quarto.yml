@@ -1,0 +1,103 @@
+project:
+  type: book
+  # execute-dir: project
+
+title-block-style: none
+
+title-en: "Clinical trial transparency: timely results reporting and threaded evidence to increase value and reduce waste in biomedical research"
+title-de: "Transparenz klinischer Studien: Zeitnahe Veröffentlichung von Ergebnissen und verknüpfte Evidenz zur Wertsteigerung und Verschwendungsreduktion in der biomedizinischen Forschung"
+candidate: "Maia Salholz-Hillel"
+
+book:
+  title: DISSERTATION
+  subtitle: |
+    \
+    {{< meta title-en >}}\
+    \
+    {{< meta title-de >}}\
+    \
+    zur Erlangung des akademischen Grades\
+    Doctor of Philosophy (PhD)\
+    \
+    vorgelegt der Medizinischen Fakultät\
+    Charité — Universitätsmedizin Berlin\
+    \
+    von\
+    \
+    {{< meta candidate >}}\
+    \
+  author: |
+    Erstbetreuung: Prof. Dr. Dr. Daniel Strech\
+    \
+    Datum der Promotion: 2026-02-27
+  output-file: "dissertation"
+  chapters:
+    - index.qmd
+    - writing/tables.qmd
+    - writing/figures.qmd
+    - writing/abbreviations.qmd
+    - writing/abstract.md
+    - writing/zusammenfassung.md
+    - writing/introduction.qmd
+    - writing/methods.qmd
+    - writing/results.qmd
+    - writing/discussion.qmd
+    - writing/conclusion.qmd
+    - writing/references.qmd
+    - writing/appendix.qmd
+    - writing/statutory-declaration.md
+    - writing/contribution-declaration.md
+    - writing/thesis-articles-journals.md
+    - writing/cv.md
+    - writing/publications.md
+    - writing/acknowledgements.md
+  search: false
+
+# crossref:
+#   custom:
+#     - kind: float
+#       key: table
+#       latex-env: table
+#       reference-prefix: Table
+#       space-before-numbering: true
+#       latex-list-of-description: Table
+
+# crossref:
+#   appendix-title: "App."
+#   appendix-delim: ":"
+#   custom:
+#     - key: apptbl
+#       kind: float
+#       reference-prefix: Table A
+#       space-before-numbering: false
+#       caption-location: top
+#   chapters: false # continuous figure/table numbers across chapters
+
+bibliography: references.bib
+csl: apa.csl
+
+format:
+  html:
+    theme: cosmo
+    lightbox: true
+    toc: true
+    toc-depth: 4
+  docx:
+    reference-doc: charite-dissertation-template.docx
+    toc: true
+    toc-depth: 4
+    number-sections: true
+    link-citations: true
+    link-bibliography: true
+    # default-image-extension: png
+  # pdf:
+    # toc: true
+    # lof: true
+    # lot: true
+    # documentclass: scrreprt
+    # default-image-extension: pdf
+
+editor: visual
+
+execute:
+  freeze: auto

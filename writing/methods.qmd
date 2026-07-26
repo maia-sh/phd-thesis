@@ -1,0 +1,105 @@
+# Methods
+
+```{r}
+#| label: setup-methods
+#| include: false
+
+# gtsummary::theme_gtsummary_compact()
+library(flextable)
+flextable::set_flextable_defaults(
+  font.size = 10,
+  font.family = "Arial",
+  padding.top = 3, padding.bottom = 3,
+  padding.left = 3, padding.right = 3
+)
+
+targets::tar_load(tbl_methods)
+```
+
+In the following section, I provide an overview of the methods of the studies comprising this dissertation [@riedel2022joce; @salholzhillel2022cta; @salholzhillel2023bm]. All studies were explorative, observational, and descriptive. Patients and the public were not involved in these studies. As similar approaches were used across the studies, this section synthesizes the methods to highlight commonalities and help the reader follow the red thread across projects. Study-specific methods are noted throughout and elaborated in depth in each publication and associated materials. The methods described in this dissertation and each study are computationally reproducible using open-source code (see @sec-software-code-data).
+
+## Datasets
+
+This dissertation centers on the development and analysis of two cohorts of registered clinical trials. These datasets were built to be extended and updated. Extensions include adding trials, such as from later completion dates or additional trial registries, and investigating further trial transparency practices. The datasets can also be updated to reflect more recent trial registry data. For example, as completion dates change in the registry, trials may no longer meet a cohort's inclusion criteria and be excluded in subsequent analyses. @tbl-methods elaborates on the inclusion and exclusion criteria for each dataset.
+
+### IntoValue
+
+The IntoValue dataset is a cohort of clinical trials led by German UMCs, i.e., as sponsor, responsible party, or as host of the principal investigator. Trials were registered in ClinicalTrials.gov or DRKS. Trials were completed between 2009 and 2013 [see @wieschowski2019jocea] and between 2014 and 2017 [see @riedel2022joce]. Both @wieschowski2019jocea and @riedel2022joce investigated results reporting. @salholzhillel2022cta combined trials from @wieschowski2019jocea and @riedel2022joce for a cohort of trials completed between 2009 and 2017. @salholzhillel2022cta furthermore used updated registry data accessed on 15 August 2021 and extended the dataset to investigate links between registrations and publications. For consistency, this dissertation uses the full IntoValue dataset as included in @salholzhillel2022cta to present findings on both results reporting and links. For parallel findings on results reporting limited to 2014 to 2017, see @riedel2022joce.
+
+### DIRECCT
+
+The "DIssemination of REgistered COVID-19 Clinical Trials" or DIRECCT dataset is a cohort of clinical trials on the treatment and prevention of COVID-19. Trials were sourced from the WHO ICTRP COVID-19 database and were registered across 18 global registries in the WHO ICTRP Registry Network [@whoictrp]. @salholzhillel2023bm investigated reporting for trials completed in the first 18 months of the pandemic, i.e., between 1 January 2020 and 30 June 2021. For this dissertation, I extended the DIRECCT dataset to investigate links between registrations and publications, modeled off of @salholzhillel2022cta.
+
+## Procedure
+
+Related procedures were used to develop and analyze both datasets. In this section, I summarize the procedures used across datasets and highlight key differences. @tbl-methods elaborates study-specific methods. For complete procedures, see the individual publications [@riedel2022joce; @salholzhillel2022cta; @salholzhillel2023bm] and associated protocols [@wieschowski2020b; @devito2023]. The procedure spanned three phases: 1) identify trial registrations, 2) identify trial results, and 3) identify links between registrations and publications. Procedures included both automated (i.e., code-based) and manual work.
+
+### Identify trial registrations
+
+IntoValue [@riedel2022joce] and DIRECCT [@salholzhillel2023bm] considered all registered interventional studies and were not limited to clinical trials of investigational medicinal products. First, we got a comprehensive list of trials from the registries. We then applied inclusion and exclusion criteria. For screening, we relied on trial completion data on the trial registry at the time of initial data collection. Since trials may be registered in more than one registry, we accounted for cross-registrations to limit the cohort to unique trials. We used automated methods (e.g. application programming interfaces \[APIs\], web scraping), to develop these trial sets and performed manual screening to validate inclusion.
+
+**Notable differences:** Alongside substantial parallels in procedures in IntoValue [@riedel2022joce] and DIRECCT [@salholzhillel2023bm] for identifying trials, there are a few notable differences. First, the projects rely on different trial registries. IntoValue uses ClinicalTrials.gov and DRKS, given its scope of German UMCs. DIRECCT uses all ICTRP registries to best account for the global nature of COVID-19. Second, the projects used different approaches to deduplicate cross-registered trials. IntoValue relied on automated deduplication based on registry data: DRKS registrations that mentioned a cross-registration in ClinicalTrials.gov were excluded. DIRECCT combined automated and manual screening for cross-registrations mentioned in either registrations or publications: all cross-registrations were preserved and linked to the same trial. Finally, IntoValue manually validated trial affiliations with individual UMC leads; DIRECCT did not consider institutional affiliations and relied on registry data for trial countries.
+
+### Identify trial results
+
+IntoValue [@riedel2022joce] and DIRECCT [@salholzhillel2023bm] used both trial registries and publication databases to find results. First, we used code to identify potential summary results and links to publications in the registry. Second, with extensive manual effort, we searched publication databases in a step-wise fashion, stopping when publications were found. Publications matches were manually determined by comparing trial details, including trial registration numbers, titles, interventions, and other design characteristics. Analyses used the earliest full-results publication found.
+
+**Notable differences:** While both projects considered summary results in the registry and journal articles, DIRECCT [@salholzhillel2023bm] additionally analyzed preprints. IntoValue counted dissertations as publications in @riedel2022joce; these were excluded in @salholzhillel2022cta as well as in this dissertation. IntoValue captured a single results publication, whereas DIRECCT captured multiple publications, including interim results, for secondary analyses. The projects relied in part on different publication databases. All IntoValue trials completed between 2009 and 2013 [@wieschowski2019jocea] and all DIRECCT trials completed in 2020 were manually searched by at least two researchers; due to resource limitations, IntoValue trials completed between 2014 and 2017 [@riedel2022joce] were searched by a second researcher when a first researcher found no publication, and DIRECCT trials completed in the first six months of 2021 were searched in duplicate when flagged during solo-extraction. Discrepancies were resolved by consensus.
+
+### Identify links between registrations & publications
+
+Links between registrations and publications were identified and analyzed for IntoValue in @salholzhillel2022cta. After combining IntoValue trial datasets from @wieschowski2019jocea and @riedel2022joce, we used code to update registry data on 15 August 2021 and re-apply screening criteria to limit the cohort to trials completed between 2009 and 2017 [@salholzhillel2022cta]. We further limited the cohort to trials with a results publication indexed in PubMed and for which a full-text PDF could be accessed. We used code and manual techniques to gather PubMed records and publication PDFs, which we converted into XMLs using the Grobid machine learning library for technical and scientific publications [@grobid2008]. We developed regular expressions to extract results publication identifiers (DOI and PubMed ID) from registry data, and trial registration numbers from PubMed metadata, abstracts, and journal article full text [@salholzhillel2022h]. As part of this dissertation, I repeated the IntoValue procedure for DIRECCT. For comparability with IntoValue, I limited the cohort to trials registered in ClinicalTrials.gov or DRKS, and to a single full-results publication (earliest, if multiple publications) and registration (best linked trial registration, if multiple registrations) per trial.
+
+```{r}
+#| label: tbl-methods
+#| include: true
+#| echo: false
+#| tbl-cap: "Overview of datasets and methods"
+#| tbl-column: page-inset
+
+tbl_methods
+```
+
+::: {custom-style="Table Footnote"}
+IntoValue 1 indicates trials completed between 2009 and 2013 [@wieschowski2019jocea] and IntoValue 2 indicates trials completed between 2014 and 2017 [@riedel2022joce]. Own representation original to this dissertation. This table highlights design elements of the dissertation projects and draws from the original publications: @riedel2022joce; @salholzhillel2022cta; @salholzhillel2023bm; @wieschowski2019jocea.
+:::
+
+## Analysis
+
+Here I describe the main analyses performed for both trial cohorts and reported in this dissertation. For each cohort, I report the proportion of trials that disseminated results and the timeliness of reporting, as well as the proportion of trials with links between registrations and publications.
+
+To quantify results reporting, the primary outcome for IntoValue was results availability 24 months after trial completion overall and by each dissemination route, i.e. registry summary results or journal article [@riedel2022joce]. The primary outcome for DIRECCT was results availability by 15 August 2021 (i.e., at least 6 weeks after trial completion) overall and by each dissemination route, i.e., registry summary results, article, or preprint [@salholzhillel2023bm] . For both cohorts, I also report dissemination rates at 12 months, in line with the WHO's standard for first dissemination of results [@who2017].
+
+To investigate time to reporting and account for differential follow-up, cumulative incidence curves were fit using the Kaplan-Meier method [@riedel2022joce; @salholzhillel2023bm]. This dissertation presents curves for time-to-any-results-availability for each cohort with censoring at the start of the corresponding result searches. Additional time-to-results analyses are reported in @riedel2022joce and its accompanying interactive web application (<https://s-quest.bihealth.org/intovalue/>) for IntoValue and in @salholzhillel2023bm for DIRECCT.
+
+To analyze links between registrations and publications, I report the proportion of trials with any link as well as each individual type [@salholzhillel2022cta]. UpSet plots were used to visualize the intersections of different types of links. I analyzed links for DIRECCT as a new analysis for this dissertation.
+
+I also report the main results broken down by certain trial characteristics. For IntoValue, subgroup analyses are reported by registry, German UMC lead, and year of trial completion [@riedel2022joce; @salholzhillel2022cta]. For DIRECCT, subgroup analyses are reported by registry and trial country [@salholzhillel2023bm]; in this dissertation, I highlight Germany for comparison with IntoValue. @riedel2022joce, @salholzhillel2022cta and @salholzhillel2023bm include additional subgroup analyses (e.g., pandemic phase, trial design characteristics) as well as logistic regressions to explore whether performance meaningfully differs across these characteristics.
+
+The publications also include additional secondary and sensitivity analyses. For example, @riedel2022joce evaluated interrater reliability. @salholzhillel2022cta evaluated the sensitivity and specificity of the regular expressions developed to identify trial registration numbers. @salholzhillel2023bm included several sensitivity analyses to assess the robustness of the main analysis to changes in completion date and results definitions.
+
+## Software, code, and data {#sec-software-code-data}
+
+This dissertation was written with interspersed prose and analysis code in Quarto (Version `r quarto::quarto_version()`) and R (Version `r getRversion()`). Code to reproduce this dissertation, including additional analyses performed for this text, is available at <https://doi.org/10.5281/zenodo.17546392>. Code for the analysis of links between registrations and publications in the DIRECCT dataset is available at <https://doi.org/10.5281/zenodo.17544913>. Software, code, and data for the three publications are publicly available as specified below. An additional sealed version is stored with the Charité Office for Research Integrity in centralized secure data storage for a period of ten years.
+
+@riedel2022joce
+
+-   Data: <https://doi.org/10.5281/zenodo.5141342>
+
+-   Code: <https://github.com/quest-bih/IntoValue2>
+
+-   Protocol: <https://osf.io/nxgyf/>
+
+@salholzhillel2022cta
+
+-   Data: <https://doi.org/10.5281/zenodo.5506433> and <https://github.com/maia-sh/intovalue-data/releases/tag/v0.0>
+
+-   Code: <https://github.com/maia-sh/reg-pub-link> and <https://github.com/maia-sh/intovalue-data>
+
+@salholzhillel2023bm
+
+-   Data: <https://zenodo.org/doi/10.5281/zenodo.8181414>
+
+-   Code: <https://github.com/maia-sh/direcct-analysis> and <https://github.com/ebmdatalab/direcct-phase2-python>
+
+-   Protocol: <https://osf.io/w8t7r>

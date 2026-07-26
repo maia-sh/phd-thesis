@@ -1,0 +1,3 @@
+main:
+  script: /Users/maia/Documents/Repositories/phd-thesis/_targets.R
+  store: /Users/maia/Documents/Repositories/phd-thesis/_targets
