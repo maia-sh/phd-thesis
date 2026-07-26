@@ -3,11 +3,18 @@
 
 <!-- badges: start -->
 
-[![DOI](https://zenodo.org/badge/1091200002.svg)](https://zenodo.org/badge/latestdoi/1091200002)
+💻 [![Software
+DOI](https://zenodo.org/badge/1091200002.svg)](https://zenodo.org/badge/latestdoi/1091200002)
+
+📖 [![Dissertation
+DOI](https://img.shields.io/badge/DOI-https%3A%2F%2Fdoi.org%2F10.17169%2Frefubium-49902)](https://doi.org/10.17169/refubium-49902)
+
 <!-- badges: end -->
 
-This repository is a computationally reproducible version of my PhD
-Dissertation.
+This repository is a computationally reproducible version of my [PhD
+Dissertation](https://doi.org/10.17169/refubium-49902). An HTML version
+is available at <https://maia-sh.github.io/phd-thesis>. Intermediary
+files are pushed to GitHub.
 
 To reproduce the dissertation:
 
@@ -16,10 +23,6 @@ To reproduce the dissertation:
     versions
 3.  Run `targets::tar_make()` to run the pipeline that produces the
     dissertation
-
-As intermediary files are pushed to GitHub, the only additional file
-that should appear is a Word version of the dissertation:
-`_book/dissertation.docx`.
 
 A minimal reproducible version of this repository requires the following
 directories and files:
@@ -207,3 +210,20 @@ graph LR
 ```
 
 </details>
+
+# Citation
+
+💻 To cite this **software**, please use:
+
+> Salholz-Hillel, M. (2026). *Clinical trial transparency: Timely
+> results reporting and threaded evidence to increase value and reduce
+> waste in biomedical research* \[Software\].
+> [doi:10.5281/zenodo.17546392](https://doi.org/10.5281/zenodo.17546392)
+
+📖 To cite this **PhD dissertation**, please use:
+
+> Salholz-Hillel, M. (2026). *Clinical trial transparency: Timely
+> results reporting and threaded evidence to increase value and reduce
+> waste in biomedical research* \[Doctoral Thesis, Charité -
+> Universitätsmedizin Berlin\].
+> [doi:10.17169/refubium-49902](https://doi.org/10.17169/refubium-49902)

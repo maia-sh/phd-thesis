@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: 'Clinical trial transparency: timely results reporting and threaded evidence
+  to increase value and reduce waste in biomedical research'
+message: 'If you use this software, please cite it using the metadata from this file.'
+type: software
+authors:
+  - family-names: Salholz-Hillel
+    given-names: Maia
+    orcid: https://orcid.org/0000-0003-1934-9504
+    email: maia.salholz-hillel@bih-charite.de
+doi: 10.5281/zenodo.17546392
+repository-code: 'https://github.com/maia-sh/phd-thesis'
+url: 'https://maia-sh.github.io/phd-thesis'
+repository-artifact: 'https://doi.org/10.5281/zenodo.17546392'
+license: AGPL-3.0
+references:
+- type: thesis
+  genre: Doctoral thesis
+  title: 'Clinical trial transparency: timely results reporting and threaded evidence
+    to increase value and reduce waste in biomedical research'
+  authors:
+  - family-names: Salholz-Hillel
+    given-names: Maia
+    orcid: https://orcid.org/0000-0003-1934-9504
+  year: '2026'
+  month: '2'
+  doi: 10.17169/refubium-49902

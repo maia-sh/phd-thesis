@@ -101,3 +101,10 @@ editor: visual
 
 execute:
   freeze: auto
+
+citation:
+  type: thesis
+  genre: Doctoral thesis
+  title: "Clinical trial transparency: timely results reporting and threaded evidence to increase value and reduce waste in biomedical research"
+  issued: 2026
+  doi: 10.17169/refubium-49902
