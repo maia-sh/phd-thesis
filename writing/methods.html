@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Methods – DISSERTATION</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../writing/results.html" rel="next">
+<link href="../writing/introduction.html" rel="prev">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b0f4a26ce83c83c21aacef58a1883167.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="../site_libs/tabwid-1.1.3/tabwid.css" rel="stylesheet">
+<script src="../site_libs/tabwid-1.1.3/tabwid.js"></script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../writing/methods.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Methods</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">DISSERTATION</a> 
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">index.html</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">List of Tables</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/figures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">List of Figures</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">List of Abbreviations</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/abstract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Abstract</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/zusammenfassung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Zusammenfassung</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/methods.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/results.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Results</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/discussion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Discussion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/conclusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/statutory-declaration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statutory Declaration</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/contribution-declaration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Declaration of Own Contribution to the Publications</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/thesis-articles-journals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">List of Thesis Publications</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/cv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Curriculum Vitae</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/publications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">List of Publications</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../writing/acknowledgements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Acknowledgements</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#datasets" id="toc-datasets" class="nav-link active" data-scroll-target="#datasets"><span class="header-section-number">2.1</span> Datasets</a>
+  <ul>
+  <li><a href="#intovalue" id="toc-intovalue" class="nav-link" data-scroll-target="#intovalue"><span class="header-section-number">2.1.1</span> IntoValue</a></li>
+  <li><a href="#direcct" id="toc-direcct" class="nav-link" data-scroll-target="#direcct"><span class="header-section-number">2.1.2</span> DIRECCT</a></li>
+  </ul></li>
+  <li><a href="#procedure" id="toc-procedure" class="nav-link" data-scroll-target="#procedure"><span class="header-section-number">2.2</span> Procedure</a>
+  <ul>
+  <li><a href="#identify-trial-registrations" id="toc-identify-trial-registrations" class="nav-link" data-scroll-target="#identify-trial-registrations"><span class="header-section-number">2.2.1</span> Identify trial registrations</a></li>
+  <li><a href="#identify-trial-results" id="toc-identify-trial-results" class="nav-link" data-scroll-target="#identify-trial-results"><span class="header-section-number">2.2.2</span> Identify trial results</a></li>
+  <li><a href="#identify-links-between-registrations-publications" id="toc-identify-links-between-registrations-publications" class="nav-link" data-scroll-target="#identify-links-between-registrations-publications"><span class="header-section-number">2.2.3</span> Identify links between registrations &amp; publications</a></li>
+  </ul></li>
+  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis"><span class="header-section-number">2.3</span> Analysis</a></li>
+  <li><a href="#sec-software-code-data" id="toc-sec-software-code-data" class="nav-link" data-scroll-target="#sec-software-code-data"><span class="header-section-number">2.4</span> Software, code, and data</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Methods</span></h1></header>
+
+<header id="title-block-header">
+
+
+</header>
+
+
+<p>In the following section, I provide an overview of the methods of the studies comprising this dissertation <span class="citation" data-cites="riedel2022joce salholzhillel2022cta salholzhillel2023bm">(<a href="references.html#ref-riedel2022joce" role="doc-biblioref">Riedel et al., 2022</a>; <a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">Salholz-Hillel et al., 2022</a>; <a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">Salholz-Hillel et al., 2023</a>)</span>. All studies were explorative, observational, and descriptive. Patients and the public were not involved in these studies. As similar approaches were used across the studies, this section synthesizes the methods to highlight commonalities and help the reader follow the red thread across projects. Study-specific methods are noted throughout and elaborated in depth in each publication and associated materials. The methods described in this dissertation and each study are computationally reproducible using open-source code (see <a href="#sec-software-code-data" class="quarto-xref"><span>Section 2.4</span></a>).</p>
+<section id="datasets" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="datasets"><span class="header-section-number">2.1</span> Datasets</h2>
+<p>This dissertation centers on the development and analysis of two cohorts of registered clinical trials. These datasets were built to be extended and updated. Extensions include adding trials, such as from later completion dates or additional trial registries, and investigating further trial transparency practices. The datasets can also be updated to reflect more recent trial registry data. For example, as completion dates change in the registry, trials may no longer meet a cohort’s inclusion criteria and be excluded in subsequent analyses. <a href="#tbl-methods" class="quarto-xref">Table&nbsp;<span>2.1</span></a> elaborates on the inclusion and exclusion criteria for each dataset.</p>
+<section id="intovalue" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="intovalue"><span class="header-section-number">2.1.1</span> IntoValue</h3>
+<p>The IntoValue dataset is a cohort of clinical trials led by German UMCs, i.e., as sponsor, responsible party, or as host of the principal investigator. Trials were registered in ClinicalTrials.gov or DRKS. Trials were completed between 2009 and 2013 <span class="citation" data-cites="wieschowski2019jocea">(see <a href="references.html#ref-wieschowski2019jocea" role="doc-biblioref">Wieschowski et al., 2019</a>)</span> and between 2014 and 2017 <span class="citation" data-cites="riedel2022joce">(see <a href="references.html#ref-riedel2022joce" role="doc-biblioref">Riedel et al., 2022</a>)</span>. Both <span class="citation" data-cites="wieschowski2019jocea">Wieschowski et al. (<a href="references.html#ref-wieschowski2019jocea" role="doc-biblioref">2019</a>)</span> and <span class="citation" data-cites="riedel2022joce">Riedel et al. (<a href="references.html#ref-riedel2022joce" role="doc-biblioref">2022</a>)</span> investigated results reporting. <span class="citation" data-cites="salholzhillel2022cta">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">2022</a>)</span> combined trials from <span class="citation" data-cites="wieschowski2019jocea">Wieschowski et al. (<a href="references.html#ref-wieschowski2019jocea" role="doc-biblioref">2019</a>)</span> and <span class="citation" data-cites="riedel2022joce">Riedel et al. (<a href="references.html#ref-riedel2022joce" role="doc-biblioref">2022</a>)</span> for a cohort of trials completed between 2009 and 2017. <span class="citation" data-cites="salholzhillel2022cta">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">2022</a>)</span> furthermore used updated registry data accessed on 15 August 2021 and extended the dataset to investigate links between registrations and publications. For consistency, this dissertation uses the full IntoValue dataset as included in <span class="citation" data-cites="salholzhillel2022cta">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">2022</a>)</span> to present findings on both results reporting and links. For parallel findings on results reporting limited to 2014 to 2017, see <span class="citation" data-cites="riedel2022joce">Riedel et al. (<a href="references.html#ref-riedel2022joce" role="doc-biblioref">2022</a>)</span>.</p>
+</section>
+<section id="direcct" class="level3" data-number="2.1.2">
+<h3 data-number="2.1.2" class="anchored" data-anchor-id="direcct"><span class="header-section-number">2.1.2</span> DIRECCT</h3>
+<p>The “DIssemination of REgistered COVID-19 Clinical Trials” or DIRECCT dataset is a cohort of clinical trials on the treatment and prevention of COVID-19. Trials were sourced from the WHO ICTRP COVID-19 database and were registered across 18 global registries in the WHO ICTRP Registry Network <span class="citation" data-cites="whoictrp">(<a href="references.html#ref-whoictrp" role="doc-biblioref">World Health Organization, n.d.</a>)</span>. <span class="citation" data-cites="salholzhillel2023bm">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">2023</a>)</span> investigated reporting for trials completed in the first 18 months of the pandemic, i.e., between 1 January 2020 and 30 June 2021. For this dissertation, I extended the DIRECCT dataset to investigate links between registrations and publications, modeled off of <span class="citation" data-cites="salholzhillel2022cta">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">2022</a>)</span>.</p>
+</section>
+</section>
+<section id="procedure" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="procedure"><span class="header-section-number">2.2</span> Procedure</h2>
+<p>Related procedures were used to develop and analyze both datasets. In this section, I summarize the procedures used across datasets and highlight key differences. <a href="#tbl-methods" class="quarto-xref">Table&nbsp;<span>2.1</span></a> elaborates study-specific methods. For complete procedures, see the individual publications <span class="citation" data-cites="riedel2022joce salholzhillel2022cta salholzhillel2023bm">(<a href="references.html#ref-riedel2022joce" role="doc-biblioref">Riedel et al., 2022</a>; <a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">Salholz-Hillel et al., 2022</a>; <a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">Salholz-Hillel et al., 2023</a>)</span> and associated protocols <span class="citation" data-cites="wieschowski2020b devito2023">(<a href="references.html#ref-devito2023" role="doc-biblioref">DeVito et al., 2023</a>; <a href="references.html#ref-wieschowski2020b" role="doc-biblioref">Wieschowski et al., 2020</a>)</span>. The procedure spanned three phases: 1) identify trial registrations, 2) identify trial results, and 3) identify links between registrations and publications. Procedures included both automated (i.e., code-based) and manual work.</p>
+<section id="identify-trial-registrations" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="identify-trial-registrations"><span class="header-section-number">2.2.1</span> Identify trial registrations</h3>
+<p>IntoValue <span class="citation" data-cites="riedel2022joce">(<a href="references.html#ref-riedel2022joce" role="doc-biblioref">Riedel et al., 2022</a>)</span> and DIRECCT <span class="citation" data-cites="salholzhillel2023bm">(<a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">Salholz-Hillel et al., 2023</a>)</span> considered all registered interventional studies and were not limited to clinical trials of investigational medicinal products. First, we got a comprehensive list of trials from the registries. We then applied inclusion and exclusion criteria. For screening, we relied on trial completion data on the trial registry at the time of initial data collection. Since trials may be registered in more than one registry, we accounted for cross-registrations to limit the cohort to unique trials. We used automated methods (e.g.&nbsp;application programming interfaces [APIs], web scraping), to develop these trial sets and performed manual screening to validate inclusion.</p>
+<p><strong>Notable differences:</strong> Alongside substantial parallels in procedures in IntoValue <span class="citation" data-cites="riedel2022joce">(<a href="references.html#ref-riedel2022joce" role="doc-biblioref">Riedel et al., 2022</a>)</span> and DIRECCT <span class="citation" data-cites="salholzhillel2023bm">(<a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">Salholz-Hillel et al., 2023</a>)</span> for identifying trials, there are a few notable differences. First, the projects rely on different trial registries. IntoValue uses ClinicalTrials.gov and DRKS, given its scope of German UMCs. DIRECCT uses all ICTRP registries to best account for the global nature of COVID-19. Second, the projects used different approaches to deduplicate cross-registered trials. IntoValue relied on automated deduplication based on registry data: DRKS registrations that mentioned a cross-registration in ClinicalTrials.gov were excluded. DIRECCT combined automated and manual screening for cross-registrations mentioned in either registrations or publications: all cross-registrations were preserved and linked to the same trial. Finally, IntoValue manually validated trial affiliations with individual UMC leads; DIRECCT did not consider institutional affiliations and relied on registry data for trial countries.</p>
+</section>
+<section id="identify-trial-results" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="identify-trial-results"><span class="header-section-number">2.2.2</span> Identify trial results</h3>
+<p>IntoValue <span class="citation" data-cites="riedel2022joce">(<a href="references.html#ref-riedel2022joce" role="doc-biblioref">Riedel et al., 2022</a>)</span> and DIRECCT <span class="citation" data-cites="salholzhillel2023bm">(<a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">Salholz-Hillel et al., 2023</a>)</span> used both trial registries and publication databases to find results. First, we used code to identify potential summary results and links to publications in the registry. Second, with extensive manual effort, we searched publication databases in a step-wise fashion, stopping when publications were found. Publications matches were manually determined by comparing trial details, including trial registration numbers, titles, interventions, and other design characteristics. Analyses used the earliest full-results publication found.</p>
+<p><strong>Notable differences:</strong> While both projects considered summary results in the registry and journal articles, DIRECCT <span class="citation" data-cites="salholzhillel2023bm">(<a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">Salholz-Hillel et al., 2023</a>)</span> additionally analyzed preprints. IntoValue counted dissertations as publications in <span class="citation" data-cites="riedel2022joce">Riedel et al. (<a href="references.html#ref-riedel2022joce" role="doc-biblioref">2022</a>)</span>; these were excluded in <span class="citation" data-cites="salholzhillel2022cta">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">2022</a>)</span> as well as in this dissertation. IntoValue captured a single results publication, whereas DIRECCT captured multiple publications, including interim results, for secondary analyses. The projects relied in part on different publication databases. All IntoValue trials completed between 2009 and 2013 <span class="citation" data-cites="wieschowski2019jocea">(<a href="references.html#ref-wieschowski2019jocea" role="doc-biblioref">Wieschowski et al., 2019</a>)</span> and all DIRECCT trials completed in 2020 were manually searched by at least two researchers; due to resource limitations, IntoValue trials completed between 2014 and 2017 <span class="citation" data-cites="riedel2022joce">(<a href="references.html#ref-riedel2022joce" role="doc-biblioref">Riedel et al., 2022</a>)</span> were searched by a second researcher when a first researcher found no publication, and DIRECCT trials completed in the first six months of 2021 were searched in duplicate when flagged during solo-extraction. Discrepancies were resolved by consensus.</p>
+</section>
+<section id="identify-links-between-registrations-publications" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="identify-links-between-registrations-publications"><span class="header-section-number">2.2.3</span> Identify links between registrations &amp; publications</h3>
+<p>Links between registrations and publications were identified and analyzed for IntoValue in <span class="citation" data-cites="salholzhillel2022cta">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">2022</a>)</span>. After combining IntoValue trial datasets from <span class="citation" data-cites="wieschowski2019jocea">Wieschowski et al. (<a href="references.html#ref-wieschowski2019jocea" role="doc-biblioref">2019</a>)</span> and <span class="citation" data-cites="riedel2022joce">Riedel et al. (<a href="references.html#ref-riedel2022joce" role="doc-biblioref">2022</a>)</span>, we used code to update registry data on 15 August 2021 and re-apply screening criteria to limit the cohort to trials completed between 2009 and 2017 <span class="citation" data-cites="salholzhillel2022cta">(<a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">Salholz-Hillel et al., 2022</a>)</span>. We further limited the cohort to trials with a results publication indexed in PubMed and for which a full-text PDF could be accessed. We used code and manual techniques to gather PubMed records and publication PDFs, which we converted into XMLs using the Grobid machine learning library for technical and scientific publications <span class="citation" data-cites="grobid2008">(<a href="references.html#ref-grobid2008" role="doc-biblioref"><em>Grobid</em>, 2008–2025</a>)</span>. We developed regular expressions to extract results publication identifiers (DOI and PubMed ID) from registry data, and trial registration numbers from PubMed metadata, abstracts, and journal article full text <span class="citation" data-cites="salholzhillel2022h">(<a href="references.html#ref-salholzhillel2022h" role="doc-biblioref">Salholz-Hillel, 2022</a>)</span>. As part of this dissertation, I repeated the IntoValue procedure for DIRECCT. For comparability with IntoValue, I limited the cohort to trials registered in ClinicalTrials.gov or DRKS, and to a single full-results publication (earliest, if multiple publications) and registration (best linked trial registration, if multiple registrations) per trial.</p>
+<div class="cell tbl-column-page-inset">
+<div id="tbl-methods" class="cell tbl-column-page-inset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.1: Overview of datasets and methods
+</figcaption>
+<div aria-describedby="tbl-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="tabwid"><style>.cl-76e1c728{table-layout:auto;width:100%;}.cl-76de77ee{font-family:'Arial';font-size:10pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-76de77f8{font-family:'Arial';font-size:10pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-76dfa57e{margin:0;text-align:center;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:3pt;padding-top:3pt;padding-left:3pt;padding-right:3pt;line-height: 1;background-color:transparent;}.cl-76dfa588{margin:0;text-align:center;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:3pt;padding-top:3pt;padding-left:3pt;padding-right:3pt;line-height: 1;background-color:transparent;}.cl-76dfa589{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:3pt;padding-top:3pt;padding-left:3pt;padding-right:3pt;line-height: 1;background-color:transparent;}.cl-76dfa58a{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:3pt;padding-top:3pt;padding-left:3pt;padding-right:3pt;line-height: 1;background-color:transparent;}.cl-76dfb212{background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 1pt solid rgba(102, 102, 102, 1.00);border-top: 1pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb213{background-color:rgba(239, 239, 239, 1.00);vertical-align: top;border-bottom: 1pt solid rgba(102, 102, 102, 1.00);border-top: 1pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb214{background-color:transparent;vertical-align: middle;border-bottom: 1pt solid rgba(102, 102, 102, 1.00);border-top: 1pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb21c{background-color:transparent;vertical-align: top;border-bottom: 1pt solid rgba(102, 102, 102, 1.00);border-top: 1pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb21d{background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 1pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb21e{background-color:rgba(239, 239, 239, 1.00);vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 1pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb21f{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb226{background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb227{background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 1pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb228{background-color:rgba(239, 239, 239, 1.00);vertical-align: top;border-bottom: 1pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb230{background-color:transparent;vertical-align: middle;border-bottom: 1pt solid rgba(102, 102, 102, 1.00);border-top: 1pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb231{background-color:transparent;vertical-align: top;border-bottom: 1pt solid rgba(102, 102, 102, 1.00);border-top: 1pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb232{background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 1pt solid rgba(102, 102, 102, 1.00);border-top: 1pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb233{background-color:rgba(239, 239, 239, 1.00);vertical-align: top;border-bottom: 1pt solid rgba(102, 102, 102, 1.00);border-top: 1pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb234{background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 1pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb23a{background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 1pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb23b{background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb23c{background-color:rgba(239, 239, 239, 1.00);vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb244{background-color:transparent;vertical-align: middle;border-bottom: 1pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-76dfb245{background-color:transparent;vertical-align: top;border-bottom: 1pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-76e1c728"><tbody><tr style="overflow-wrap:break-word;"><td colspan="3" class="cl-76dfb212"><p class="cl-76dfa57e"><span class="cl-76de77ee">(a) Identify trial registrations</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-76dfb214"><p class="cl-76dfa589"><span class="cl-76de77ee"></span></p></td><td class="cl-76dfb21c"><p class="cl-76dfa58a"><span class="cl-76de77ee">IntoValue</span></p></td><td class="cl-76dfb21c"><p class="cl-76dfa58a"><span class="cl-76de77ee">DIRECCT</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-76dfb21d"><p class="cl-76dfa589"><span class="cl-76de77ee">Data sources (date accessed)</span></p></td><td class="cl-76dfb21e"><p class="cl-76dfa58a"><span class="cl-76de77f8">- ClinicalTrials.gov via Aggregate Content of ClinicalTrials.gov (AACT) database (IntoValue 1: 17 April 2017; IntoValue 2: 3 June 2020; Last update: 15 August 2021)</span><br><span class="cl-76de77f8">- German Clinical Trials Register [DRKS] (IntoValue 1: 27 July 2017; IntoValue 2: 3 June 2020; Last update: 15 August 2021)</span></p></td><td class="cl-76dfb21e"><p class="cl-76dfa58a"><span class="cl-76de77f8">- WHO ICTRP list of registered COVID-19 studies (1 July 2021)</span><br><span class="cl-76de77f8">- All 18 WHO ICTRP registries (July 2021 &amp; April 2022)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-76dfb21f"><p class="cl-76dfa589"><span class="cl-76de77ee">Criteria</span></p></td><td class="cl-76dfb226"><p class="cl-76dfa58a"><span class="cl-76de77f8">- Intervention</span><br><span class="cl-76de77f8">- Completion date between 2009 and 2013 (IntoValue 1) and 2014 and 2017 (IntoValue 2)</span><br><span class="cl-76de77f8">- Study status "completed," "terminated," "suspended," or "unknown" (ClinicalTrials.gov) or "recruiting complete, follow-up complete," "recruiting suspended on temporary hold," "recruiting stopped after recruiting started" (DRKS)</span><br><span class="cl-76de77f8">- German UMC listed as responsible party, lead sponsor or affiliated principal investigator (ClinicalTrials.gov), or primary sponsor (DRKS)</span></p></td><td class="cl-76dfb226"><p class="cl-76dfa58a"><span class="cl-76de77f8">- Intervention for COVID-19 acute treatment or prevention (not side-effects or rehab)</span><br><span class="cl-76de77f8">- Completion or primary completion date on or before 30 June 2021</span><br><span class="cl-76de77f8">- Registration date on or after 1 January 2020</span><br><span class="cl-76de77f8">- Study status not "withdrawn" prior to enrollment</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-76dfb227"><p class="cl-76dfa589"><span class="cl-76de77ee">Procedure overview</span></p></td><td class="cl-76dfb228"><p class="cl-76dfa58a"><span class="cl-76de77f8">1. Download trial registration data, via API (ClinicalTrials.gov) and manual/web scraping (DRKS)</span><br><span class="cl-76de77f8">2. Account for cross-registrations (remove DRKS trials with duplicate ClinicalTrials.gov ids)</span><br><span class="cl-76de77f8">3. Apply screening criteria (automated with manual validation)</span></p></td><td class="cl-76dfb228"><p class="cl-76dfa58a"><span class="cl-76de77f8">1. Download ICTRP COVID list and web scrape registries</span><br><span class="cl-76de77f8">2. Apply screening criteria (automated with manual validation)</span><br><span class="cl-76de77f8">3. Account for cross-registrations (preserve and link registrations of the same trial; automated and manual checks of registry data and results publications)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td colspan="3" class="cl-76dfb230"><p class="cl-76dfa57e"><span class="cl-76de77ee">(b) Identify trial results</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-76dfb232"><p class="cl-76dfa589"><span class="cl-76de77ee"></span></p></td><td class="cl-76dfb233"><p class="cl-76dfa58a"><span class="cl-76de77ee">IntoValue</span></p></td><td class="cl-76dfb233"><p class="cl-76dfa58a"><span class="cl-76de77ee">DIRECCT</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-76dfb234"><p class="cl-76dfa589"><span class="cl-76de77ee">Data sources</span></p></td><td class="cl-76dfb23a"><p class="cl-76dfa58a"><span class="cl-76de77f8">- Trial registrations, as above</span><br><span class="cl-76de77f8">- PubMed (IntoValue 1)</span><br><span class="cl-76de77f8">- Google Scholar (IntoValue 1)</span><br><span class="cl-76de77f8">- Web of Science (IntoValue 1)</span><br><span class="cl-76de77f8">- Google (IntoValue 2)</span></p></td><td class="cl-76dfb23a"><p class="cl-76dfa58a"><span class="cl-76de77f8">- Trial registrations, as above</span><br><span class="cl-76de77f8">- COVID-19 Open Research Dataset Challenge (CORD-19)</span><br><span class="cl-76de77f8">- COVID-evidence PRESS Peer Reviewed search strategy for COVID-19 trial publications on PubMed</span><br><span class="cl-76de77f8">- Cochrane COVID-19 Study Register</span><br><span class="cl-76de77f8">- PubMed</span><br><span class="cl-76de77f8">- Europe PMC</span><br><span class="cl-76de77f8">- Google Scholar</span><br><span class="cl-76de77f8">- Google</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-76dfb23b"><p class="cl-76dfa589"><span class="cl-76de77ee">Criteria</span></p></td><td class="cl-76dfb23c"><p class="cl-76dfa58a"><span class="cl-76de77f8">- Article 500 word minimum</span><br><span class="cl-76de77f8">- Results Type</span><br><span class="cl-76de77f8">    - Registry summary results</span><br><span class="cl-76de77f8">    - Journal articles and dissertations</span></p></td><td class="cl-76dfb23c"><p class="cl-76dfa58a"><span class="cl-76de77f8">- Full results must report at least one primary outcome for all trial participants. Results publications that did not include full results of at least one primary outcome were considered interim results.</span><br><span class="cl-76de77f8">- Results Type</span><br><span class="cl-76de77f8">    - Registry summary results</span><br><span class="cl-76de77f8">    - Journal articles</span><br><span class="cl-76de77f8">    - Preprints</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-76dfb21f"><p class="cl-76dfa589"><span class="cl-76de77ee">Results search timeframes</span></p></td><td class="cl-76dfb226"><p class="cl-76dfa58a"><span class="cl-76de77f8">1 July 2017 to 1 December 2017 (IntoValue 1) and 1 July 2020 to 1 September 2020 (IntoValue 2)</span></p></td><td class="cl-76dfb226"><p class="cl-76dfa58a"><span class="cl-76de77f8">March 2021 to January 2022, with at least 1 search per trial after 15 August 2021 to ensure a 6-week minimum after trial’s registered completion date.</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-76dfb227"><p class="cl-76dfa589"><span class="cl-76de77ee">Procedure overview</span></p></td><td class="cl-76dfb228"><p class="cl-76dfa58a"><span class="cl-76de77f8">1. Manually check registration for summary results and linked publications</span><br><span class="cl-76de77f8">2. Manually search publication databases with trial registration number</span><br><span class="cl-76de77f8">3. Manually search publication databases with keywords</span><br><span class="cl-76de77f8">4. Searches stopped when article or dissertation found</span></p></td><td class="cl-76dfb228"><p class="cl-76dfa58a"><span class="cl-76de77f8">1. Download then automated and manually screen CORD-19 and COVID-evidence publications</span><br><span class="cl-76de77f8">2. Automated and manually check registration for summary results and linked publications</span><br><span class="cl-76de77f8">3. Manually search publication databases with trial registration number</span><br><span class="cl-76de77f8">4. Manually search publication databases with keywords</span><br><span class="cl-76de77f8">5. Searches stopped when full-results preprint and article found</span></p></td></tr><tr style="overflow-wrap:break-word;"><td colspan="3" class="cl-76dfb230"><p class="cl-76dfa57e"><span class="cl-76de77ee">(c) Identify links between registrations &amp; publications</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-76dfb232"><p class="cl-76dfa589"><span class="cl-76de77ee"></span></p></td><td class="cl-76dfb233"><p class="cl-76dfa58a"><span class="cl-76de77ee">IntoValue</span></p></td><td class="cl-76dfb233"><p class="cl-76dfa58a"><span class="cl-76de77ee">DIRECCT</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-76dfb234"><p class="cl-76dfa589"><span class="cl-76de77ee">Data sources</span></p></td><td class="cl-76dfb23a"><p class="cl-76dfa58a"><span class="cl-76de77f8">- Trial registrations, as above</span><br><span class="cl-76de77f8">- PubMed (15 August 2021)</span><br><span class="cl-76de77f8">- Publication PDFs</span></p></td><td class="cl-76dfb23a"><p class="cl-76dfa58a"><span class="cl-76de77f8">- Trial registrations, as above</span><br><span class="cl-76de77f8">- PubMed (July/August 2024)</span><br><span class="cl-76de77f8">- Publication PDFs</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-76dfb23b"><p class="cl-76dfa589"><span class="cl-76de77ee">Criteria</span></p></td><td class="cl-76dfb23c"><p class="cl-76dfa58a"><span class="cl-76de77f8">- Journal article</span><br><span class="cl-76de77f8">- PubMed and full-text PDF available</span><br><span class="cl-76de77f8">- ClinicalTrials.gov or DRKS registration</span></p></td><td class="cl-76dfb23c"><p class="cl-76dfa58a"><span class="cl-76de77f8">- Journal article (full results)</span><br><span class="cl-76de77f8">- PubMed and full-text PDF available</span><br><span class="cl-76de77f8">- Earliest publication (if multiple available)</span><br><span class="cl-76de77f8">- ClinicalTrials.gov or DRKS registration</span><br><span class="cl-76de77f8">- Best linked trial registration number (if multiple registrations)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-76dfb244"><p class="cl-76dfa589"><span class="cl-76de77ee">Procedure overview</span></p></td><td colspan="2" class="cl-76dfb245"><p class="cl-76dfa58a"><span class="cl-76de77f8">1. Download PubMed records and publication PDFs</span><br><span class="cl-76de77f8">2. Convert PDFs to XML using Grobid machine learning library for technical and scientific publications</span><br><span class="cl-76de77f8">3. Automated search (regular expressions) registry data for the results publication identifiers (DOI or PubMed ID)</span><br><span class="cl-76de77f8">4. Automated search (regular expressions) search PubMed abstract and meta-data and the body of journal articles for the trial registration number</span></p></td></tr></tbody></table></div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div data-custom-style="Table Footnote">
+<p>IntoValue 1 indicates trials completed between 2009 and 2013 <span class="citation" data-cites="wieschowski2019jocea">(<a href="references.html#ref-wieschowski2019jocea" role="doc-biblioref">Wieschowski et al., 2019</a>)</span> and IntoValue 2 indicates trials completed between 2014 and 2017 <span class="citation" data-cites="riedel2022joce">(<a href="references.html#ref-riedel2022joce" role="doc-biblioref">Riedel et al., 2022</a>)</span>. Own representation original to this dissertation. This table highlights design elements of the dissertation projects and draws from the original publications: <span class="citation" data-cites="riedel2022joce">Riedel et al. (<a href="references.html#ref-riedel2022joce" role="doc-biblioref">2022</a>)</span>; <span class="citation" data-cites="salholzhillel2022cta">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">2022</a>)</span>; <span class="citation" data-cites="salholzhillel2023bm">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">2023</a>)</span>; <span class="citation" data-cites="wieschowski2019jocea">Wieschowski et al. (<a href="references.html#ref-wieschowski2019jocea" role="doc-biblioref">2019</a>)</span>.</p>
+</div>
+</section>
+</section>
+<section id="analysis" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="analysis"><span class="header-section-number">2.3</span> Analysis</h2>
+<p>Here I describe the main analyses performed for both trial cohorts and reported in this dissertation. For each cohort, I report the proportion of trials that disseminated results and the timeliness of reporting, as well as the proportion of trials with links between registrations and publications.</p>
+<p>To quantify results reporting, the primary outcome for IntoValue was results availability 24 months after trial completion overall and by each dissemination route, i.e.&nbsp;registry summary results or journal article <span class="citation" data-cites="riedel2022joce">(<a href="references.html#ref-riedel2022joce" role="doc-biblioref">Riedel et al., 2022</a>)</span>. The primary outcome for DIRECCT was results availability by 15 August 2021 (i.e., at least 6 weeks after trial completion) overall and by each dissemination route, i.e., registry summary results, article, or preprint <span class="citation" data-cites="salholzhillel2023bm">(<a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">Salholz-Hillel et al., 2023</a>)</span> . For both cohorts, I also report dissemination rates at 12 months, in line with the WHO’s standard for first dissemination of results <span class="citation" data-cites="who2017">(<a href="references.html#ref-who2017" role="doc-biblioref">World Health Organization, 2017</a>)</span>.</p>
+<p>To investigate time to reporting and account for differential follow-up, cumulative incidence curves were fit using the Kaplan-Meier method <span class="citation" data-cites="riedel2022joce salholzhillel2023bm">(<a href="references.html#ref-riedel2022joce" role="doc-biblioref">Riedel et al., 2022</a>; <a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">Salholz-Hillel et al., 2023</a>)</span>. This dissertation presents curves for time-to-any-results-availability for each cohort with censoring at the start of the corresponding result searches. Additional time-to-results analyses are reported in <span class="citation" data-cites="riedel2022joce">Riedel et al. (<a href="references.html#ref-riedel2022joce" role="doc-biblioref">2022</a>)</span> and its accompanying interactive web application (<a href="https://s-quest.bihealth.org/intovalue/" class="uri">https://s-quest.bihealth.org/intovalue/</a>) for IntoValue and in <span class="citation" data-cites="salholzhillel2023bm">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">2023</a>)</span> for DIRECCT.</p>
+<p>To analyze links between registrations and publications, I report the proportion of trials with any link as well as each individual type <span class="citation" data-cites="salholzhillel2022cta">(<a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">Salholz-Hillel et al., 2022</a>)</span>. UpSet plots were used to visualize the intersections of different types of links. I analyzed links for DIRECCT as a new analysis for this dissertation.</p>
+<p>I also report the main results broken down by certain trial characteristics. For IntoValue, subgroup analyses are reported by registry, German UMC lead, and year of trial completion <span class="citation" data-cites="riedel2022joce salholzhillel2022cta">(<a href="references.html#ref-riedel2022joce" role="doc-biblioref">Riedel et al., 2022</a>; <a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">Salholz-Hillel et al., 2022</a>)</span>. For DIRECCT, subgroup analyses are reported by registry and trial country <span class="citation" data-cites="salholzhillel2023bm">(<a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">Salholz-Hillel et al., 2023</a>)</span>; in this dissertation, I highlight Germany for comparison with IntoValue. <span class="citation" data-cites="riedel2022joce">Riedel et al. (<a href="references.html#ref-riedel2022joce" role="doc-biblioref">2022</a>)</span>, <span class="citation" data-cites="salholzhillel2022cta">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">2022</a>)</span> and <span class="citation" data-cites="salholzhillel2023bm">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">2023</a>)</span> include additional subgroup analyses (e.g., pandemic phase, trial design characteristics) as well as logistic regressions to explore whether performance meaningfully differs across these characteristics.</p>
+<p>The publications also include additional secondary and sensitivity analyses. For example, <span class="citation" data-cites="riedel2022joce">Riedel et al. (<a href="references.html#ref-riedel2022joce" role="doc-biblioref">2022</a>)</span> evaluated interrater reliability. <span class="citation" data-cites="salholzhillel2022cta">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">2022</a>)</span> evaluated the sensitivity and specificity of the regular expressions developed to identify trial registration numbers. <span class="citation" data-cites="salholzhillel2023bm">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">2023</a>)</span> included several sensitivity analyses to assess the robustness of the main analysis to changes in completion date and results definitions.</p>
+</section>
+<section id="sec-software-code-data" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-software-code-data"><span class="header-section-number">2.4</span> Software, code, and data</h2>
+<p>This dissertation was written with interspersed prose and analysis code in Quarto (Version 1.8.25) and R (Version 4.5.2). Code to reproduce this dissertation, including additional analyses performed for this text, is available at <a href="https://doi.org/10.5281/zenodo.17546392" class="uri">https://doi.org/10.5281/zenodo.17546392</a>. Code for the analysis of links between registrations and publications in the DIRECCT dataset is available at <a href="https://doi.org/10.5281/zenodo.17544913" class="uri">https://doi.org/10.5281/zenodo.17544913</a>. Software, code, and data for the three publications are publicly available as specified below. An additional sealed version is stored with the Charité Office for Research Integrity in centralized secure data storage for a period of ten years.</p>
+<p><span class="citation" data-cites="riedel2022joce">Riedel et al. (<a href="references.html#ref-riedel2022joce" role="doc-biblioref">2022</a>)</span></p>
+<ul>
+<li><p>Data: <a href="https://doi.org/10.5281/zenodo.5141342" class="uri">https://doi.org/10.5281/zenodo.5141342</a></p></li>
+<li><p>Code: <a href="https://github.com/quest-bih/IntoValue2" class="uri">https://github.com/quest-bih/IntoValue2</a></p></li>
+<li><p>Protocol: <a href="https://osf.io/nxgyf/" class="uri">https://osf.io/nxgyf/</a></p></li>
+</ul>
+<p><span class="citation" data-cites="salholzhillel2022cta">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2022cta" role="doc-biblioref">2022</a>)</span></p>
+<ul>
+<li><p>Data: <a href="https://doi.org/10.5281/zenodo.5506433" class="uri">https://doi.org/10.5281/zenodo.5506433</a> and <a href="https://github.com/maia-sh/intovalue-data/releases/tag/v0.0" class="uri">https://github.com/maia-sh/intovalue-data/releases/tag/v0.0</a></p></li>
+<li><p>Code: <a href="https://github.com/maia-sh/reg-pub-link" class="uri">https://github.com/maia-sh/reg-pub-link</a> and <a href="https://github.com/maia-sh/intovalue-data" class="uri">https://github.com/maia-sh/intovalue-data</a></p></li>
+</ul>
+<p><span class="citation" data-cites="salholzhillel2023bm">Salholz-Hillel et al. (<a href="references.html#ref-salholzhillel2023bm" role="doc-biblioref">2023</a>)</span></p>
+<ul>
+<li><p>Data: <a href="https://zenodo.org/doi/10.5281/zenodo.8181414" class="uri">https://zenodo.org/doi/10.5281/zenodo.8181414</a></p></li>
+<li><p>Code: <a href="https://github.com/maia-sh/direcct-analysis" class="uri">https://github.com/maia-sh/direcct-analysis</a> and <a href="https://github.com/ebmdatalab/direcct-phase2-python" class="uri">https://github.com/ebmdatalab/direcct-phase2-python</a></p></li>
+<li><p>Protocol: <a href="https://osf.io/w8t7r" class="uri">https://osf.io/w8t7r</a></p></li>
+</ul>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-devito2023" class="csl-entry" role="listitem">
+DeVito, N. J., Salholz-Hillel, M., &amp; Grabitz, P. (2023). <em>A protocol for analysing the results dissemination of registered <span>COVID-19</span> clinical trials (<span>DIRECCT</span>)</em> (Version 3) [Protocol]. Open Science Framework. <a href="https://osf.io/w8t7r">https://osf.io/w8t7r</a>
+</div>
+<div id="ref-grobid2008" class="csl-entry" role="listitem">
+<em>Grobid: <span>GeneRation Of BIbliographic Data</span></em>. (2008–2025). [Computer software]. <a href="https://github.com/kermitt2/grobid">https://github.com/kermitt2/grobid</a>
+</div>
+<div id="ref-riedel2022joce" class="csl-entry" role="listitem">
+Riedel, N., Wieschowski, S., Bruckner, T., Holst, M. R., Kahrass, H., Nury, E., Meerpohl, J. J., Salholz-Hillel, M., &amp; Strech, D. (2022). Results dissemination from completed clinical trials conducted at <span>German</span> university medical centers remained delayed and incomplete. <span>The</span> 2014-2017 cohort. <em>Journal of Clinical Epidemiology</em>, <em>144</em>, 1–7. <a href="https://doi.org/10.1016/j.jclinepi.2021.12.012">https://doi.org/10.1016/j.jclinepi.2021.12.012</a>
+</div>
+<div id="ref-salholzhillel2022h" class="csl-entry" role="listitem">
+Salholz-Hillel, M. (2022). <em>{<span class="nocase">ctregistries</span>}: <span>Data</span> package and <span>R</span> functions for clinical trial registries and other <span>MEDLINE</span> databanks</em> [Computer software]. RRID:SCR_024412. <a href="https://github.com/maia-sh/ctregistries">https://github.com/maia-sh/ctregistries</a>
+</div>
+<div id="ref-salholzhillel2023bm" class="csl-entry" role="listitem">
+Salholz-Hillel, M., Pugh-Jones, M., Hildebrand, N., Schult, T. A., Schwietering, J., Grabitz, P., Carlisle, B. G., Goldacre, B., Strech, D., &amp; DeVito, N. J. (2023). Dissemination of <span>Registered COVID-19 Clinical Trials</span> (<span>DIRECCT</span>): A cross-sectional study. <em>BMC Medicine</em>, <em>21</em>, 475. <a href="https://doi.org/10.1186/s12916-023-03161-6">https://doi.org/10.1186/s12916-023-03161-6</a>
+</div>
+<div id="ref-salholzhillel2022cta" class="csl-entry" role="listitem">
+Salholz-Hillel, M., Strech, D., &amp; Carlisle, B. G. (2022). Results publications are inadequately linked to trial registrations: <span>An</span> automated pipeline and evaluation of <span>German</span> university medical centers. <em>Clinical Trials</em>, <em>19</em>(3), 337–346. <a href="https://doi.org/10.1177/17407745221087456">https://doi.org/10.1177/17407745221087456</a>
+</div>
+<div id="ref-wieschowski2020b" class="csl-entry" role="listitem">
+Wieschowski, S., Riedel, N., &amp; Strech, D. (2020). <em>Protocol: <span>IntoValue</span> 2</em> [Protocol]. Open Science Framework. <a href="https://osf.io/nxgyf">https://osf.io/nxgyf</a>
+</div>
+<div id="ref-wieschowski2019jocea" class="csl-entry" role="listitem">
+Wieschowski, S., Riedel, N., Wollmann, K., Kahrass, H., Müller-Ohlraun, S., Schürmann, C., Kelley, S., Kszuk, U., Siegerink, B., Dirnagl, U., Meerpohl, J., &amp; Strech, D. (2019). Result dissemination from clinical trials conducted at <span>German</span> university medical centers was delayed and incomplete. <em>Journal of Clinical Epidemiology</em>, <em>115</em>, 37–45. <a href="https://doi.org/10.1016/j.jclinepi.2019.06.002">https://doi.org/10.1016/j.jclinepi.2019.06.002</a>
+</div>
+<div id="ref-whoictrp" class="csl-entry" role="listitem">
+World Health Organization. (n.d.). <em><span>ICTRP Registry Network</span></em>. International Clinical Trials Registry Platform (ICTRP). <a href="https://www.who.int/clinical-trials-registry-platform/network">https://www.who.int/clinical-trials-registry-platform/network</a>
+</div>
+<div id="ref-who2017" class="csl-entry" role="listitem">
+World Health Organization. (2017). <em>Joint statement on public disclosure of results from clinical trials</em>. <a href="https://www.who.int/news/item/18-05-2017-joint-statement-on-registration">https://www.who.int/news/item/18-05-2017-joint-statement-on-registration</a>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../writing/introduction.html" class="pagination-link" aria-label="Introduction">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../writing/results.html" class="pagination-link" aria-label="Results">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Results</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
